@@ -1,0 +1,34 @@
+/* ==========================================================================
+   Glass UI Lite: CSS entry point (MIT License)
+   --------------------------------------------------------------------------
+   Build:   npx @tailwindcss/cli -i src/glass.css -o assets/css/glass.css --minify
+   Watch:   add --watch while you work
+
+   Each import is one small file in ./css. Remove the ones you do not need.
+   Tailwind scans the HTML files listed in the @source line.
+   ========================================================================== */
+
+@import "tailwindcss" source(none);
+
+@source "../*.html";
+
+/* Foundations */
+@import "./css/tokens.css";
+@import "./css/keyframes.css";
+@import "./css/base.css";
+@import "./css/fonts.css";
+
+/* Motion */
+@import "./css/motion-core.css";
+
+/* Components */
+@import "./css/surface.css";
+@import "./css/button.css";
+@import "./css/input.css";
+@import "./css/choice.css";
+@import "./css/tabs.css";
+@import "./css/badge.css";
+@import "./css/accordion.css";
+
+/* The demo page in this kit */
+@import "./css/lite.css";
