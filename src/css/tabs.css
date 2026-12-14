@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Tabs, segmented control, breadcrumb, pagination
+   A sliding indicator follows the selected tab (JS sets --ind-x / --ind-w).
+   ========================================================================== */
+
+@layer components {
+  /* ------------------------------------------------------------------------
+     Tabs and segmented control. A sliding indicator follows the selected
+     tab (JS sets --ind-x / --ind-w). Works without JS: the selected tab
+     paints its own background until the indicator is ready.
+       <div class="glass-tabs" role="tablist" data-glass-tabs>
+         <button class="glass-tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">One</button>
+       </div>
+       <div role="tabpanel" id="p1" aria-labelledby="t1" class="glass-tabpanel">…</div>
+     ------------------------------------------------------------------------ */
+  .glass-tabs,
+  .glass-segmented {
+    position: relative;
+    display: inline-flex;
+    gap: 0.15rem;
+    padding: 0.3rem;
+    border: 1px solid var(--glass-line);
+    border-radius: 1.1rem;
+    background: var(--glass-input);
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.14);
+  }
+
+  .glass-tabs::before,
+  .glass-segmented::before {
+    content: "";
+    position: absolute;
+    top: 0.3rem;
+    bottom: 0.3rem;
+    left: 0;
+    width: var(--ind-w, 0);
+    border-radius: 0.8rem;
+    background: var(--glass-sheen), var(--glass-fill-strong);
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      0 0 0 1px var(--glass-line),
+      0 6px 16px -8px rgb(0 0 0 / 0.5);
+    transform: translateX(var(--ind-x, 0));
+    opacity: 0;
+    transition:
+      transform var(--dur) var(--ease-out),
+      width var(--dur) var(--ease-out),
+      opacity var(--dur-fast);
+  }
+
+  .glass-tabs.is-ready::before,
+  .glass-segmented.is-ready::before {
+    opacity: 1;
+  }
+
+  .glass-tab {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border: 0;
+    border-radius: 0.8rem;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .glass-tab:hover {
+    color: var(--ink);
+  }
+
+  .glass-tab[aria-selected="true"] {
+    color: var(--ink);
+  }
+
+  .glass-tabs:not(.is-ready) .glass-tab[aria-selected="true"],
+  .glass-segmented:not(.is-ready) .glass-tab[aria-selected="true"] {
+    background: var(--glass-sheen), var(--glass-fill-strong);
+    box-shadow: 0 0 0 1px var(--glass-line);
+  }
+
+  .glass-tabpanel:not([hidden]) {
+    animation: glass-pop-in 420ms var(--ease-out);
+  }
+
+  /* ------------------------------------------------------------------------
+     Breadcrumb and pagination
+     ------------------------------------------------------------------------ */
+  .glass-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .glass-breadcrumb li + li::before {
+    content: "/";
+    margin-inline-end: 0.5rem;
+    color: var(--ink-faint);
+  }
+
+  .glass-breadcrumb a {
+    text-decoration: none;
+    transition: color var(--dur-fast);
+  }
+
+  .glass-breadcrumb a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .glass-breadcrumb [aria-current="page"] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .glass-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .glass-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.4rem;
+    height: 2.4rem;
+    padding: 0 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .glass-page:hover {
+    color: var(--ink);
+    background: var(--glass-inset);
+    border-color: var(--glass-line);
+  }
+
+  .glass-page[aria-current="page"] {
+    color: var(--accent-ink);
+    background: var(--accent);
+  }
+
+  .glass-page:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}

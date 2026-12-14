@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Badge and alert
+   Tones: default, accent, warm, success, warning, danger, violet.
+   Alert: <div class="glass-alert" data-tone="success" role="status">
+   ========================================================================== */
+
+@layer components {
+
+  /* ------------------------------------------------------------------------
+     Badge. Tones: default, accent, warm, success, danger.
+     Add .glass-badge-dot for a pulsing status dot.
+     ------------------------------------------------------------------------ */
+  .glass-badge {
+    --_tone: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.7rem;
+    border: 1px solid color-mix(in oklab, var(--_tone) 35%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--_tone) 14%, transparent);
+    color: var(--_tone);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .glass-badge--accent { --_tone: var(--accent-text); }
+  .glass-badge--warm { --_tone: var(--warm); }
+  .glass-badge--success { --_tone: var(--success); }
+  .glass-badge--warning { --_tone: var(--warning); }
+  .glass-badge--danger { --_tone: var(--danger); }
+  .glass-badge--violet { --_tone: var(--violet); }
+
+  .glass-badge-dot::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    animation: glass-pulse-ring 1.8s ease-out infinite;
+  }
+
+  /* ------------------------------------------------------------------------
+     Alert
+       <div class="glass-alert" data-tone="success" role="status">…</div>
+     ------------------------------------------------------------------------ */
+  .glass-alert {
+    --_tone: var(--accent);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid color-mix(in oklab, var(--_tone) 40%, transparent);
+    border-radius: 1.1rem;
+    background:
+      linear-gradient(135deg, color-mix(in oklab, var(--_tone) 18%, transparent), transparent 70%),
+      var(--glass-fill);
+    font-size: 0.9375rem;
+  }
+
+  .glass-alert[data-tone="success"] { --_tone: var(--success); }
+  .glass-alert[data-tone="warning"] { --_tone: var(--warning); }
+  .glass-alert[data-tone="danger"] { --_tone: var(--danger); }
+
+  .glass-alert > svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+    color: var(--_tone);
+  }
+
+  .glass-alert-title {
+    font-weight: 650;
+  }
+
+  .glass-alert-text {
+    margin-top: 0.1rem;
+    color: var(--ink-muted);
+  }
+}

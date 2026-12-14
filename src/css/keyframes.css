@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Keyframes and registered properties
+   Shared by every component. Loops stop under prefers-reduced-motion (base.css).
+   ========================================================================== */
+
+@property --glass-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Inherited on purpose: the ring paints its arc on ::before, which must see
+   the animated value set on the .glass-ring element. */
+@property --glass-ring {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+
+@keyframes glass-drift-a {
+  0% { transform: translate3d(-8%, -6%, 0) scale(1); }
+  50% { transform: translate3d(14%, 10%, 0) scale(1.18); }
+  100% { transform: translate3d(2%, 20%, 0) scale(0.96); }
+}
+
+@keyframes glass-drift-b {
+  0% { transform: translate3d(8%, 12%, 0) scale(1.1); }
+  50% { transform: translate3d(-12%, -6%, 0) scale(0.92); }
+  100% { transform: translate3d(-4%, 8%, 0) scale(1.2); }
+}
+
+@keyframes glass-drift-c {
+  0% { transform: translate3d(0, 10%, 0) scale(0.95); }
+  50% { transform: translate3d(16%, -10%, 0) scale(1.15); }
+  100% { transform: translate3d(-10%, -4%, 0) scale(1); }
+}
+
+@keyframes glass-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -14px, 0) rotate(1.2deg); }
+}
+
+@keyframes glass-text-shine {
+  0% { background-position: 100% 0; }
+  60%, 100% { background-position: 0% 0; }
+}
+
+@keyframes glass-shimmer {
+  to { transform: translateX(100%); }
+}
+
+@keyframes glass-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glass-border-spin {
+  to { --glass-angle: 360deg; }
+}
+
+@keyframes glass-pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 45%, transparent); }
+  100% { box-shadow: 0 0 0 0.7rem transparent; }
+}
+
+@keyframes glass-marquee {
+  to { transform: translateX(calc(-100% - var(--marquee-gap, 1.5rem))); }
+}
+
+@keyframes glass-pop-in {
+  from { opacity: 0; transform: translateY(0.75rem) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes glass-ripple {
+  from { transform: scale(0); opacity: 0.45; }
+  to { transform: scale(1); opacity: 0; }
+}
+
+@keyframes glass-countdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+

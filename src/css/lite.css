@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Demo page styles for Glass UI Lite
+   These only style index.html. The components live in the other files.
+   ========================================================================== */
+
+@layer components {
+  .lite-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.5rem;
+  }
+
+  .lite-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .lite-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lite-hero {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 46rem;
+    padding-block: clamp(3rem, 9vw, 6rem) clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .lite-hero h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 9vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+
+  .lite-hero p {
+    margin: 0;
+    max-width: 36rem;
+    color: var(--ink-muted);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.55;
+  }
+
+  .lite-actions,
+  .lite-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .lite-grid {
+    display: grid;
+    gap: 1.25rem;
+    padding-bottom: 4rem;
+  }
+
+  @media (min-width: 720px) {
+    .lite-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lite-grid > .is-wide {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .lite-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lite-grid > .is-wide {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .lite-card {
+    display: grid;
+    align-content: start;
+    gap: 1.1rem;
+    padding: 1.5rem;
+  }
+
+  .lite-card h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .lite-card > p {
+    margin: -0.5rem 0 0;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+  }
+
+  .lite-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .lite-stack {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .lite-spot {
+    min-height: 11rem;
+    align-content: center;
+  }
+
+  .lite-footer {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--glass-line);
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+  }
+
+  .lite-footer p {
+    margin: 0;
+    max-width: 44rem;
+  }
+
+  .lite-footer a {
+    color: var(--accent-text);
+  }
+}

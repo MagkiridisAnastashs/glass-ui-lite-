@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Text inputs
+   .glass-field      label + control + hint/error stack
+   .glass-input      text-like inputs        .glass-textarea   multi-line
+   .glass-select     wrap in .glass-select-wrap
+   .glass-input-group  input with an icon or button inside
+   .glass-floating   input with a floating label
+   Invalid state: aria-invalid="true" on the control.
+   ========================================================================== */
+
+@layer components {
+
+  .glass-field {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .glass-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .glass-hint {
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .glass-error {
+    font-size: 0.8125rem;
+    color: var(--danger);
+  }
+
+  .glass-input,
+  .glass-textarea,
+  .glass-select {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.65rem 0.95rem;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-control);
+    background: var(--glass-input);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.16);
+    transition:
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out),
+      background-color var(--dur) var(--ease-out);
+  }
+
+  .glass-textarea {
+    min-height: 7rem;
+    resize: vertical;
+  }
+
+  .glass-input::placeholder,
+  .glass-textarea::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .glass-input:hover,
+  .glass-textarea:hover,
+  .glass-select:hover {
+    border-color: var(--control-line-hover);
+  }
+
+  .glass-input:focus-visible,
+  .glass-textarea:focus-visible,
+  .glass-select:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow:
+      inset 0 1px 3px rgb(0 0 0 / 0.16),
+      0 0 0 4px color-mix(in oklab, var(--accent) 28%, transparent);
+  }
+
+  .glass-input[aria-invalid="true"],
+  .glass-textarea[aria-invalid="true"],
+  .glass-select[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+
+  .glass-input[aria-invalid="true"]:focus-visible,
+  .glass-textarea[aria-invalid="true"]:focus-visible {
+    box-shadow:
+      inset 0 1px 3px rgb(0 0 0 / 0.16),
+      0 0 0 4px color-mix(in oklab, var(--danger) 28%, transparent);
+  }
+
+  .glass-input:disabled,
+  .glass-textarea:disabled,
+  .glass-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Select: native control, custom chevron */
+  .glass-select-wrap {
+    position: relative;
+  }
+
+  .glass-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-inline-end: 2.5rem;
+    cursor: pointer;
+  }
+
+  .glass-select option {
+    background: var(--ground-2);
+    color: var(--ink);
+  }
+
+  .glass-select-wrap::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 1.1rem;
+    top: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: -0.4rem;
+    border-right: 2px solid var(--ink-muted);
+    border-bottom: 2px solid var(--ink-muted);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  /* Input with an icon on either side */
+  .glass-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .glass-input-group > svg,
+  .glass-input-group > .glass-input-icon {
+    position: absolute;
+    inset-inline-start: 0.95rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--ink-faint);
+    pointer-events: none;
+  }
+
+  .glass-input-group > .glass-input {
+    padding-inline-start: 2.7rem;
+  }
+
+  .glass-input-group > .glass-input-end {
+    position: absolute;
+    inset-inline-end: 0.35rem;
+  }
+
+  .glass-input-group > .glass-input-end ~ .glass-input,
+  .glass-input-group:has(> .glass-input-end) > .glass-input {
+    padding-inline-end: 3.2rem;
+  }
+
+  /* Reserve room on the end side for a button placed inside the field */
+  .glass-input--has-end {
+    padding-inline-end: 3.4rem;
+  }
+
+  /* Floating label: the label sits inside the field until it has content.
+       <div class="glass-floating">
+         <input class="glass-input" id="x" placeholder=" ">
+         <label for="x">Email</label>
+       </div> */
+  .glass-floating {
+    position: relative;
+  }
+
+  .glass-floating > .glass-input {
+    padding-top: 1.45rem;
+    padding-bottom: 0.4rem;
+    min-height: 3.5rem;
+  }
+
+  .glass-floating > label {
+    position: absolute;
+    inset-inline-start: 0.95rem;
+    top: 1.02rem;
+    color: var(--ink-faint);
+    font-size: 0.9375rem;
+    line-height: 1;
+    pointer-events: none;
+    transform-origin: left top;
+    transition:
+      transform var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out);
+  }
+
+  .glass-floating > .glass-input:focus ~ label,
+  .glass-floating > .glass-input:not(:placeholder-shown) ~ label {
+    transform: translateY(-0.62rem) scale(0.78);
+    color: var(--accent-text);
+  }
+}

@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Buttons
+   --------------------------------------------------------------------------
+   .glass-btn                 default glass button
+   .glass-btn--primary        light-source button, one per view
+   .glass-btn--accent         solid accent color
+   .glass-btn--ghost          text-only
+   .glass-btn--danger         destructive action
+   Sizes: --sm, (default), --lg. Shape: --icon (square). State: .is-loading
+   ========================================================================== */
+
+@layer components {
+  .glass-btn {
+    --_h: 2.75rem;
+    --_px: 1.25rem;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: var(--_h);
+    padding: 0 var(--_px);
+    overflow: hidden;
+    border: 1px solid var(--glass-line);
+    border-radius: var(--radius-control);
+    background: var(--glass-sheen), var(--glass-fill);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      0 0 0 1px var(--glass-ring);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out),
+      background-color var(--dur) var(--ease-out);
+  }
+
+  .glass-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--glass-line-strong);
+  }
+
+  .glass-btn:active {
+    transform: translateY(0) scale(0.975);
+  }
+
+  .glass-btn:disabled,
+  .glass-btn[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .glass-btn svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+  }
+
+  /* Sizes */
+  .glass-btn--sm { --_h: 2.25rem; --_px: 0.95rem; font-size: 0.875rem; border-radius: 0.75rem; }
+  .glass-btn--lg { --_h: 3.4rem; --_px: 1.75rem; font-size: 1.0625rem; border-radius: 1.05rem; }
+
+  /* Square icon button. Pair with aria-label. */
+  .glass-btn--icon {
+    width: var(--_h);
+    padding: 0;
+  }
+
+  /* Primary: reads as a light source, with a sweep of light on hover */
+  .glass-btn--primary {
+    border-color: transparent;
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-ink);
+    box-shadow:
+      inset 0 1px 0 var(--btn-primary-edge),
+      0 12px 32px -12px var(--btn-primary-glow);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-btn--primary:hover {
+    border-color: transparent;
+    box-shadow:
+      inset 0 1px 0 var(--btn-primary-edge),
+      0 16px 40px -10px var(--btn-primary-glow);
+  }
+
+  .glass-btn--primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.75) 50%, transparent 62%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  .glass-btn--primary:hover::before {
+    transform: translateX(120%);
+    transition: transform 800ms var(--ease-out);
+  }
+
+  /* Accent: solid brand color */
+  .glass-btn--accent {
+    border-color: transparent;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 85%, white), var(--accent));
+    color: var(--accent-ink);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      0 12px 30px -12px color-mix(in oklab, var(--accent) 80%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-btn--ghost {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-btn--ghost:hover {
+    background: var(--glass-inset);
+    border-color: var(--glass-line);
+  }
+
+  .glass-btn--danger {
+    color: var(--danger);
+    border-color: color-mix(in oklab, var(--danger) 45%, transparent);
+  }
+
+  .glass-btn--danger:hover {
+    background: color-mix(in oklab, var(--danger) 16%, transparent);
+    border-color: var(--danger);
+  }
+
+  /* Loading: keeps the width, hides the label, shows a spinner */
+  .glass-btn.is-loading {
+    color: transparent;
+    pointer-events: none;
+  }
+
+  .glass-btn.is-loading > * {
+    opacity: 0;
+  }
+
+  .glass-btn.is-loading::after {
+    content: "";
+    position: absolute;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid var(--ink);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: glass-spin 700ms linear infinite;
+  }
+
+  .glass-btn--primary.is-loading::after {
+    border-color: var(--btn-primary-ink);
+    border-right-color: transparent;
+  }
+
+  /* Button groups */
+  .glass-btn-group {
+    display: inline-flex;
+  }
+
+  .glass-btn-group > .glass-btn {
+    border-radius: 0;
+  }
+
+  .glass-btn-group > .glass-btn:first-child {
+    border-start-start-radius: var(--radius-control);
+    border-end-start-radius: var(--radius-control);
+  }
+
+  .glass-btn-group > .glass-btn:last-child {
+    border-start-end-radius: var(--radius-control);
+    border-end-end-radius: var(--radius-control);
+  }
+
+  .glass-btn-group > .glass-btn + .glass-btn {
+    margin-inline-start: -1px;
+  }
+}

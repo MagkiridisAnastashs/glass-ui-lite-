@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Glass surfaces
+   --------------------------------------------------------------------------
+   .glass            the base pane: blur, tinted fill, light sheen, rim light
+   .glass-strong     more opaque, for text-heavy panels
+   .glass-flat       no drop shadow, for dense layouts
+   .glass-inset      a lighter fill for elements nested inside a .glass pane
+   .glass-spotlight  a soft light and rim that follow the pointer
+   .glass-card       padded pane with a sensible default radius
+
+   Nesting rule: a browser only blurs what is behind the nearest backdrop
+   filter. Inside a .glass pane use .glass-inset (no blur) for inner cards.
+   ========================================================================== */
+
+@layer components {
+  .glass {
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--radius-panel);
+    background: var(--glass-sheen), var(--glass-fill);
+    border: 1px solid var(--glass-line);
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      0 0 0 1px var(--glass-ring),
+      var(--glass-shadow);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+
+  .glass-card {
+    padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  }
+
+  .glass-strong {
+    background: var(--glass-sheen), var(--glass-fill-strong);
+  }
+
+  .glass-flat {
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      0 0 0 1px var(--glass-ring);
+  }
+
+  .glass-inset {
+    border-radius: var(--radius-control);
+    background: var(--glass-inset);
+    border: 1px solid var(--glass-line);
+  }
+
+  /* Hover lift for panes that act as links or buttons */
+  .glass-lift {
+    transition:
+      transform var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out);
+  }
+
+  .glass-lift:hover {
+    transform: translateY(-4px);
+    border-color: var(--glass-line-strong);
+  }
+
+  /* ------------------------------------------------------------------------
+     Spotlight: JS writes the pointer position into --mx and --my
+     (see data-glass-spotlight in glass.js). Without JS it stays hidden.
+     ------------------------------------------------------------------------ */
+  .glass-spotlight::before,
+  .glass-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-out);
+  }
+
+  /* Soft light across the face of the pane */
+  .glass-spotlight::before {
+    z-index: -1;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 62%);
+  }
+
+  /* Bright rim where the light meets the edge */
+  .glass-spotlight::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), var(--glass-edge), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  .glass-spotlight:hover::before,
+  .glass-spotlight:hover::after,
+  .glass-spotlight:focus-within::before,
+  .glass-spotlight:focus-within::after {
+    opacity: 1;
+  }
+
+  /* ------------------------------------------------------------------------
+     Pane stack used in hero art: layered panes that parallax with the pointer.
+     Children carry data-depth="0.5" (JS moves them by depth * pointer offset).
+     ------------------------------------------------------------------------ */
+  .glass-stage {
+    position: relative;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+  }
+
+  .glass-pane {
+    position: absolute;
+    translate: calc(var(--px, 0) * var(--depth, 0) * 1px) calc(var(--py, 0) * var(--depth, 0) * 1px);
+    transition: translate 500ms var(--ease-out);
+  }
+
+  .glass-stage.is-active .glass-pane {
+    transition: translate 120ms linear;
+  }
+
+  /* ------------------------------------------------------------------------
+     Fallbacks
+     ------------------------------------------------------------------------ */
+
+  /* Browsers without backdrop-filter get a more opaque fill instead of
+     unreadable text. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: var(--glass-sheen), var(--glass-fill-strong);
+    }
+  }
+}
+
+/* Users who asked the system for less transparency get solid panes. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--glass-fill-strong);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

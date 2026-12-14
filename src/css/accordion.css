@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Accordion
+   Buttons and panels, animated with a grid row transition.
+   ========================================================================== */
+
+@layer components {
+  /* ------------------------------------------------------------------------
+     Accordion. Buttons and panels, animated with a grid row transition.
+       <div class="glass-accordion" data-glass-accordion>
+         <div class="glass-accordion-item">
+           <h3><button class="glass-accordion-trigger" aria-expanded="false" aria-controls="a1" id="h1">Question</button></h3>
+           <div class="glass-accordion-panel" id="a1" role="region" aria-labelledby="h1"><div>Answer</div></div>
+         </div>
+       </div>
+     ------------------------------------------------------------------------ */
+  .glass-accordion {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .glass-accordion-item {
+    border: 1px solid var(--glass-line);
+    border-radius: 1.2rem;
+    background: var(--glass-sheen), var(--glass-fill);
+    box-shadow: inset 0 1px 0 var(--glass-edge);
+    transition: border-color var(--dur) var(--ease-out);
+  }
+
+  .glass-accordion-item:has([aria-expanded="true"]) {
+    border-color: var(--glass-line-strong);
+  }
+
+  .glass-accordion-item > h3 {
+    font: inherit;
+    letter-spacing: normal;
+  }
+
+  .glass-accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.1rem 1.25rem;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  /* Plus that turns into a minus */
+  .glass-accordion-trigger::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.9rem;
+    height: 0.9rem;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+    transition:
+      transform var(--dur) var(--ease-out),
+      background-size var(--dur) var(--ease-out);
+  }
+
+  /* Open: the vertical stroke collapses, leaving a minus */
+  .glass-accordion-trigger[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+    background-size: 100% 2px, 2px 0;
+  }
+
+  .glass-accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--dur) var(--ease-out);
+  }
+
+  .glass-accordion-panel > div {
+    min-height: 0;
+    overflow: hidden;
+    padding-inline: 1.25rem;
+    color: var(--ink-muted);
+  }
+
+  .glass-accordion-panel > div > :last-child {
+    margin-bottom: 1.15rem;
+  }
+
+  .glass-accordion-item:has(> * > [aria-expanded="true"]) > .glass-accordion-panel,
+  .glass-accordion-item:has(> [aria-expanded="true"]) > .glass-accordion-panel {
+    grid-template-rows: 1fr;
+  }
+}

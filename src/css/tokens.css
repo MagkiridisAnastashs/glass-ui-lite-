@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Glass Motion UI Kit — design tokens
+   --------------------------------------------------------------------------
+   Every color, radius, blur and duration in the kit comes from this file.
+   Change a token here and the whole kit follows.
+
+   Theming:
+     <html>                    dark theme (default)
+     <html data-theme="light"> light theme
+   ========================================================================== */
+
+/* Variants so you can write `light:bg-white` or `dark:bg-black` in markup. */
+@custom-variant light (&:where([data-theme="light"] *));
+@custom-variant dark (&:where(:root:not([data-theme="light"]) *));
+
+/* --------------------------------------------------------------------------
+   Tailwind theme: semantic names that point at the theme variables below,
+   so utilities such as `text-ink`, `bg-accent` or `rounded-panel` work and
+   switch automatically with the theme.
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-ink: var(--accent-ink);
+  --color-warm: var(--warm);
+  --color-rose: var(--rose);
+  --color-violet: var(--violet);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-glass-line: var(--glass-line);
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Radius scale: controls < panels < sheets. Pills use `rounded-full`. */
+  --radius-control: 0.875rem;
+  --radius-panel: 1.5rem;
+  --radius-sheet: 2rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Dark theme (default)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Ground and text */
+  --ground: #0b0e2b;
+  --ground-2: #141848;
+  --ink: #f4f5ff;
+  --ink-muted: #bcc0e6;
+  --ink-faint: #9095c8;
+
+  /* Accent palette */
+  --accent: #5ce6dc;
+  --accent-text: #86f0e8;
+  --accent-ink: #04201f;
+  --warm: #ffb55e;
+  --rose: #ff7cb0;
+  --violet: #a28bff;
+  --success: #5eeaa9;
+  --warning: #ffd166;
+  --danger: #ff8796;
+
+  /* Aurora background blobs */
+  --aurora-a: #6f4dff;
+  --aurora-b: #ff4f9a;
+  --aurora-c: #18d2c4;
+  --aurora-d: #ffa94a;
+  --aurora-opacity: 0.5;
+
+  /* Glass surface: a tinted fill keeps text readable on any backdrop,
+     the sheen adds the light falling across the pane. */
+  --glass-fill: rgb(20 24 74 / 0.5);
+  --glass-fill-strong: rgb(14 18 58 / 0.78);
+  --glass-inset: rgb(255 255 255 / 0.06);
+  --glass-input: rgb(8 10 38 / 0.45);
+  --glass-sheen: linear-gradient(140deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.03) 55%);
+  --glass-line: rgb(255 255 255 / 0.16);
+  --glass-line-strong: rgb(255 255 255 / 0.3);
+  /* Outline of interactive controls (inputs, checkboxes, switches): at least 3:1 on the glass */
+  --control-line: rgb(255 255 255 / 0.34);
+  --control-line-hover: rgb(255 255 255 / 0.55);
+  --glass-edge: rgb(255 255 255 / 0.4);
+  --glass-ring: rgb(0 0 0 / 0.28);
+  --glass-shadow: 0 28px 50px -26px rgb(2 4 28 / 0.75), 0 2px 8px rgb(2 4 28 / 0.25);
+  --glass-blur: 22px;
+  --glass-saturate: 1.5;
+  --spot: rgb(255 255 255 / 0.17);
+
+  /* Primary button reads as a light source on dark glass */
+  --btn-primary-bg: linear-gradient(180deg, #ffffff, #dde1ff);
+  --btn-primary-ink: #12153d;
+  --btn-primary-glow: rgb(150 128 255 / 0.65);
+  --btn-primary-edge: rgb(255 255 255 / 0.9);
+
+  --shadow-pop: 0 30px 70px -20px rgb(2 4 28 / 0.8);
+  --backdrop-scrim: rgb(4 6 28 / 0.5);
+
+  /* Chart series. Four hues, in this order, that stay apart for color-blind
+     viewers. Checked against the dark glass surface. Keep the order when you
+     change the colors: neighbors in the list must stay easy to tell apart. */
+  --chart-1: #1fb0a5;
+  --chart-2: #d4861a;
+  --chart-3: #8a6ff2;
+  --chart-4: #e8558f;
+  --chart-muted: #7d84b8;
+  --chart-grid: rgb(255 255 255 / 0.1);
+  --chart-surface: #141848;
+  /* Text printed on top of a filled series (segmented bar). */
+  --chart-1-ink: #0b0b0b;
+  --chart-2-ink: #0b0b0b;
+  --chart-3-ink: #0b0b0b;
+  --chart-4-ink: #0b0b0b;
+  --chart-muted-ink: #0b0b0b;
+}
+
+/* --------------------------------------------------------------------------
+   Light theme
+   -------------------------------------------------------------------------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --ground: #e7ebfb;
+  --ground-2: #f3f5ff;
+  --ink: #12163a;
+  --ink-muted: #444a7c;
+  --ink-faint: #5f6590;
+
+  --accent: #17b8ae;
+  --accent-text: #07716c;
+  --accent-ink: #032524;
+  --warm: #d77a12;
+  --rose: #d6397b;
+  --violet: #5b3fe0;
+  --success: #0a8a57;
+  --warning: #9a6a00;
+  --danger: #c4283f;
+
+  --aurora-a: #a99bff;
+  --aurora-b: #ffadcf;
+  --aurora-c: #7fe6dd;
+  --aurora-d: #ffd08a;
+  --aurora-opacity: 0.85;
+
+  --glass-fill: rgb(255 255 255 / 0.52);
+  --glass-fill-strong: rgb(255 255 255 / 0.82);
+  --glass-inset: rgb(255 255 255 / 0.55);
+  --glass-input: rgb(255 255 255 / 0.6);
+  --glass-sheen: linear-gradient(140deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.12) 60%);
+  --glass-line: rgb(255 255 255 / 0.8);
+  --glass-line-strong: rgb(255 255 255 / 1);
+  --control-line: rgb(40 48 120 / 0.55);
+  --control-line-hover: rgb(40 48 120 / 0.8);
+  --glass-edge: rgb(255 255 255 / 1);
+  --glass-ring: rgb(30 36 110 / 0.1);
+  --glass-shadow: 0 28px 50px -28px rgb(40 50 140 / 0.38), 0 2px 8px rgb(40 50 140 / 0.08);
+  --spot: rgb(255 255 255 / 0.85);
+
+  --btn-primary-bg: linear-gradient(180deg, #2b3170, #12163a);
+  --btn-primary-ink: #ffffff;
+  --btn-primary-glow: rgb(60 70 190 / 0.55);
+  --btn-primary-edge: rgb(255 255 255 / 0.25);
+
+  --shadow-pop: 0 30px 70px -20px rgb(40 50 140 / 0.4);
+  --backdrop-scrim: rgb(60 70 150 / 0.28);
+
+  --chart-1: #0b8f86;
+  --chart-2: #b8660a;
+  --chart-3: #5b3fe0;
+  --chart-4: #d6397b;
+  --chart-muted: #8a91b8;
+  --chart-grid: rgb(40 50 140 / 0.14);
+  --chart-surface: #f3f5ff;
+  --chart-1-ink: #0b0b0b;
+  --chart-2-ink: #0b0b0b;
+  --chart-3-ink: #ffffff;
+  --chart-4-ink: #ffffff;
+  --chart-muted-ink: #0b0b0b;
+}
+
+/* --------------------------------------------------------------------------
+   Motion tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --dur-fast: 150ms;
+  --dur: 280ms;
+  --dur-slow: 700ms;
+  --container: 72rem;
+}

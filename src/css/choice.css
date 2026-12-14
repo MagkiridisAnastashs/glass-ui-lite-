@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Checkbox, radio, switch, range
+   <label class="glass-choice"><input type="checkbox" class="glass-check"> Label</label>
+   <input type="checkbox" role="switch" class="glass-switch">
+   <input type="range" class="glass-range">  (JS keeps --fill in sync)
+   ========================================================================== */
+
+@layer components {
+  /* ------------------------------------------------------------------------
+     Checkbox, radio, switch
+       <label class="glass-choice"><input type="checkbox" class="glass-check"> Label</label>
+     ------------------------------------------------------------------------ */
+  .glass-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+
+  .glass-check,
+  .glass-radio {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 1.3rem;
+    height: 1.3rem;
+    margin: 0;
+    border: 1px solid var(--control-line);
+    background: var(--glass-input);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-spring);
+  }
+
+  .glass-check { border-radius: 0.4rem; }
+  .glass-radio { border-radius: 50%; }
+
+  .glass-check:active,
+  .glass-radio:active {
+    transform: scale(0.88);
+  }
+
+  .glass-check:checked,
+  .glass-radio:checked {
+    border-color: var(--accent);
+    background-color: var(--accent);
+  }
+
+  .glass-check:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2304201f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 78%;
+  }
+
+  .glass-radio:checked {
+    background-image: radial-gradient(circle, var(--accent-ink) 0 28%, transparent 32%);
+  }
+
+  .glass-check:indeterminate {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    background-image: linear-gradient(var(--accent-ink), var(--accent-ink));
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 55% 2px;
+  }
+
+  /* Switch: a checkbox with role="switch" */
+  .glass-switch {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 2.9rem;
+    height: 1.65rem;
+    margin: 0;
+    border: 1px solid var(--control-line);
+    border-radius: 999px;
+    background: var(--glass-input);
+    cursor: pointer;
+    transition:
+      background-color var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out);
+  }
+
+  .glass-switch::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.2rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: -0.575rem;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+    transition:
+      transform var(--dur) var(--ease-spring),
+      width var(--dur-fast) var(--ease-out),
+      background-color var(--dur) var(--ease-out);
+  }
+
+  .glass-switch:active::before {
+    width: 1.4rem;
+  }
+
+  .glass-switch:checked {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  .glass-switch:checked::before {
+    transform: translateX(1.25rem);
+    background: var(--accent-ink);
+  }
+
+  .glass-switch:checked:active::before {
+    transform: translateX(0.99rem);
+  }
+
+  .glass-check:disabled,
+  .glass-radio:disabled,
+  .glass-switch:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* ------------------------------------------------------------------------
+     Range slider. JS keeps --fill in sync so the track shows progress.
+     ------------------------------------------------------------------------ */
+  .glass-range {
+    --fill: 50%;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 1.5rem;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .glass-range::-webkit-slider-runnable-track {
+    height: 0.4rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent) var(--fill), var(--glass-inset) var(--fill));
+    box-shadow: inset 0 0 0 1px var(--glass-line);
+  }
+
+  .glass-range::-moz-range-track {
+    height: 0.4rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent) var(--fill), var(--glass-inset) var(--fill));
+    box-shadow: inset 0 0 0 1px var(--glass-line);
+  }
+
+  .glass-range::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-top: -0.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--btn-primary-bg);
+    box-shadow:
+      0 0 0 1px var(--glass-line-strong),
+      0 4px 12px rgb(0 0 0 / 0.35);
+    transition: transform var(--dur-fast) var(--ease-spring);
+  }
+
+  .glass-range::-moz-range-thumb {
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--btn-primary-bg);
+    box-shadow:
+      0 0 0 1px var(--glass-line-strong),
+      0 4px 12px rgb(0 0 0 / 0.35);
+  }
+
+  .glass-range:active::-webkit-slider-thumb {
+    transform: scale(1.15);
+  }
+
+  .glass-range:focus-visible {
+    outline: none;
+  }
+
+  .glass-range:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--accent) 35%, transparent),
+      0 4px 12px rgb(0 0 0 / 0.35);
+  }
+}
