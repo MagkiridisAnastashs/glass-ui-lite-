@@ -1,0 +1,23 @@
+{
+  "name": "glass-ui-lite",
+  "version": "1.0.0",
+  "description": "Free glassmorphism starter: frosted panels, aurora light and a few well-made controls.",
+  "private": false,
+  "scripts": {
+    "build": "tailwindcss -i src/glass.css -o assets/css/glass.css && tailwindcss -i src/glass.css -o assets/css/glass.min.css --minify",
+    "watch": "tailwindcss -i src/glass.css -o assets/css/glass.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "license": "MIT",
+  "keywords": [
+    "glassmorphism",
+    "ui-kit",
+    "tailwindcss",
+    "css",
+    "dark-mode",
+    "aurora"
+  ]
+}

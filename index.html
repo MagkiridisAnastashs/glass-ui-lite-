@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass UI Lite</title>
+<meta name="description" content="Frosted glass panels, soft aurora light and a handful of well-made controls. One CSS file, one small script.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0e2b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<!-- Sets the theme before first paint so the page never flashes the wrong colors. -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.remove('no-js');
+    try {
+      var saved = localStorage.getItem('glass-theme');
+      var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+      root.setAttribute('data-theme', saved || (light ? 'light' : 'dark'));
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="assets/css/glass.min.css">
+<noscript><style>.glass-tabpanel[hidden]{display:block!important}</style></noscript>
+
+</head>
+<body>
+<a class="glass-skip" href="#components">Skip to components</a>
+<div class="glass-aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="glass-container">
+
+  <header class="lite-header">
+    <a class="lite-brand" href="index.html" aria-label="Glass UI Lite, home">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="logo-head" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a6ff2"/>
+      <stop offset="1" stop-color="#1fb0a5"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="9" fill="url(#logo-head)"/>
+  <rect x="8" y="8" width="16" height="16" rx="6" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".8"/>
+</svg>
+
+      Glass UI Lite
+    </a>
+    <div class="lite-links">
+      <a class="glass-btn glass-btn--ghost glass-btn--sm" href="https://ko-fi.com/magkiridisanastashs">Full kit</a>
+      <button class="glass-btn glass-btn--ghost glass-btn--icon glass-btn--sm glass-theme-toggle" type="button" data-glass-theme-toggle aria-label="Light theme" aria-pressed="false">
+        <svg class="glass-icon glass-show-light" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="glass-icon glass-show-dark" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="lite-hero">
+      <h1 class="glass-text-shine">Glass UI Lite</h1>
+      <p>Frosted glass panels, soft aurora light and a handful of well-made controls. One CSS file, one small script, no dependencies.</p>
+      <div class="lite-actions">
+        <a class="glass-btn glass-btn--primary glass-btn--lg" href="#components">See the components</a>
+        <a class="glass-btn glass-btn--lg" href="https://ko-fi.com/magkiridisanastashs">Get the full kit</a>
+      </div>
+      <div class="lite-chips">
+        <span class="glass-badge glass-badge--accent">MIT license</span>
+        <span class="glass-badge">Dark and light</span>
+        <span class="glass-badge">Keyboard friendly</span>
+        <span class="glass-badge">Respects reduced motion</span>
+      </div>
+    </section>
+
+    <section id="components" class="lite-grid" aria-label="Components" data-glass-stagger="70">
+
+      <!-- Surface: the glass pane and the pointer spotlight -->
+      <article class="glass glass-card glass-spotlight lite-card lite-spot" data-glass-reveal>
+        <h2>Glass surface</h2>
+        <p>Move your pointer over this card. The light follows it.</p>
+        <div class="lite-row">
+          <span class="glass-badge glass-badge--violet">glass-spotlight</span>
+        </div>
+      </article>
+
+      <!-- Buttons -->
+      <article class="glass glass-card lite-card" data-glass-reveal>
+        <h2>Buttons</h2>
+        <div class="lite-row">
+          <button class="glass-btn glass-btn--primary" type="button">Primary</button>
+          <button class="glass-btn" type="button">Default</button>
+          <button class="glass-btn glass-btn--ghost" type="button">Ghost</button>
+        </div>
+        <div class="lite-row">
+          <button class="glass-btn glass-btn--accent glass-btn--sm" type="button">Small</button>
+          <button class="glass-btn glass-btn--danger glass-btn--sm" type="button">Delete</button>
+          <button class="glass-btn glass-btn--sm" type="button" disabled>Disabled</button>
+        </div>
+      </article>
+
+      <!-- Badges -->
+      <article class="glass glass-card lite-card" data-glass-reveal>
+        <h2>Badges</h2>
+        <div class="lite-row">
+          <span class="glass-badge">Neutral</span>
+          <span class="glass-badge glass-badge--accent">Accent</span>
+          <span class="glass-badge glass-badge--violet">Violet</span>
+          <span class="glass-badge glass-badge--success">Paid</span>
+          <span class="glass-badge glass-badge--warning">Pending</span>
+          <span class="glass-badge glass-badge--danger">Failed</span>
+        </div>
+      </article>
+
+      <!-- Inputs -->
+      <article class="glass glass-card lite-card" data-glass-reveal>
+        <h2>Inputs</h2>
+        <div class="glass-field">
+          <label class="glass-label" for="lite-email">Email address</label>
+          <input class="glass-input" id="lite-email" type="email" placeholder="you@example.com" autocomplete="email">
+          <p class="glass-hint">We never share it.</p>
+        </div>
+        <div class="glass-field">
+          <label class="glass-label" for="lite-note">Message</label>
+          <textarea class="glass-input glass-textarea" id="lite-note" rows="3" placeholder="Write something"></textarea>
+        </div>
+      </article>
+
+      <!-- Choices -->
+      <article class="glass glass-card lite-card" data-glass-reveal>
+        <h2>Checkbox and switch</h2>
+        <div class="lite-stack">
+          <label class="glass-choice"><input class="glass-check" type="checkbox" checked> Remember me</label>
+          <label class="glass-choice"><input class="glass-check" type="checkbox"> Send me the newsletter</label>
+          <label class="glass-choice"><input class="glass-switch" type="checkbox" role="switch" checked> Notifications</label>
+          <label class="glass-choice"><input class="glass-switch" type="checkbox" role="switch"> Auto-save drafts</label>
+        </div>
+      </article>
+
+      <!-- Accordion -->
+      <article class="glass glass-card lite-card" data-glass-reveal>
+        <h2>Accordion</h2>
+        <div class="glass-accordion" data-glass-accordion="single">
+          <div class="glass-accordion-item">
+            <h3><button class="glass-accordion-trigger" type="button" id="lite-acc-h1" aria-expanded="true" aria-controls="lite-acc-p1">Is it free to use?</button></h3>
+            <div class="glass-accordion-panel" id="lite-acc-p1" role="region" aria-labelledby="lite-acc-h1"><div><p>Yes. Glass UI Lite is MIT licensed, so you can use it in personal and commercial projects.</p></div></div>
+          </div>
+          <div class="glass-accordion-item">
+            <h3><button class="glass-accordion-trigger" type="button" id="lite-acc-h2" aria-expanded="false" aria-controls="lite-acc-p2">Does it need a build step?</button></h3>
+            <div class="glass-accordion-panel" id="lite-acc-p2" role="region" aria-labelledby="lite-acc-h2"><div><p>No. The compiled CSS and script are included. Build only if you want to change the source.</p></div></div>
+          </div>
+          <div class="glass-accordion-item">
+            <h3><button class="glass-accordion-trigger" type="button" id="lite-acc-h3" aria-expanded="false" aria-controls="lite-acc-p3">Can I upgrade later?</button></h3>
+            <div class="glass-accordion-panel" id="lite-acc-p3" role="region" aria-labelledby="lite-acc-h3"><div><p>Yes. The full kits use the same class names, so your markup keeps working.</p></div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tabs -->
+      <article class="glass glass-card lite-card is-wide" data-glass-reveal>
+        <h2>Tabs</h2>
+        <div class="glass-tabs" role="tablist" aria-label="Tabs example" data-glass-tabs>
+          <button class="glass-tab" role="tab" type="button" id="lite-tab-1" aria-controls="lite-panel-1" aria-selected="true">Design</button>
+          <button class="glass-tab" role="tab" type="button" id="lite-tab-2" aria-controls="lite-panel-2" aria-selected="false" tabindex="-1">Build</button>
+          <button class="glass-tab" role="tab" type="button" id="lite-tab-3" aria-controls="lite-panel-3" aria-selected="false" tabindex="-1">Ship</button>
+        </div>
+        <div class="glass-tabpanel" role="tabpanel" id="lite-panel-1" aria-labelledby="lite-tab-1">
+          <p>Every color, radius and blur comes from a design token in <code class="glass-code">tokens.css</code>. Change a token and the whole kit follows.</p>
+        </div>
+        <div class="glass-tabpanel" role="tabpanel" id="lite-panel-2" aria-labelledby="lite-tab-2" hidden>
+          <p>Add a class, get a component. The markup is plain HTML, and the script only adds behavior where you ask for it.</p>
+        </div>
+        <div class="glass-tabpanel" role="tabpanel" id="lite-panel-3" aria-labelledby="lite-tab-3" hidden>
+          <p>The compiled CSS is a single file. Open <code class="glass-code">index.html</code> by double-clicking it, or host the folder anywhere.</p>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="lite-footer">
+    <p>Glass UI Lite is MIT licensed. The fonts, Bricolage Grotesque and Instrument Sans, are licensed under the SIL Open Font License.</p>
+    <p>Want navigation, modals, drawers, tables, charts, tilt and parallax effects, and complete example pages? <a href="https://ko-fi.com/magkiridisanastashs">Get the full kits on Ko-fi</a>.</p>
+  </footer>
+</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+</svg>
+<script src="assets/js/glass-lite.js"></script>
+</body>
+</html>
